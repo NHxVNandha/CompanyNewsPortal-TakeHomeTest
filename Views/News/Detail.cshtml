@@ -1,0 +1,62 @@
+﻿@model CompanyNewsPortal.Models.NewsDto
+
+<!-- WRAPPER -->
+<div style="
+    max-width:900px;
+    margin:40px auto;
+    padding:30px;
+    background:#f9fafb;
+    border-radius:12px;
+">
+
+    <!-- CARD -->
+    <article style="
+        padding:30px;
+        background:#ffffff;
+        border-radius:10px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.06);
+    ">
+
+        <!-- TITLE -->
+        <h1 style="
+            text-align:center;
+            margin-top:0;
+            margin-bottom:10px;
+            font-size:28px;
+        ">
+            @Model.Title
+        </h1>
+
+        <!-- DATE -->
+        <p style="
+            text-align:center;
+            color:#888;
+            margin-top:0;
+            margin-bottom:25px;
+        ">
+            @Model.PublishDate.ToString("dd MMM yyyy")
+        </p>
+
+        <!-- SUMMARY / CONTENT -->
+        <p style="
+            line-height:1.8;
+            color:#444;
+            font-size:16px;
+        ">
+            @Model.Summary
+        </p>
+
+        <!-- BACK LINK -->
+        <div style="margin-top:30px;">
+            <a asp-action="Index"
+               style="
+                   text-decoration:none;
+                   color:#2563eb;
+                   font-weight:500;
+               ">
+                ← Kembali ke daftar berita
+            </a>
+        </div>
+
+    </article>
+</div>

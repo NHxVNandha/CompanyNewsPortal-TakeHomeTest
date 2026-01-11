@@ -1,0 +1,73 @@
+﻿@model IEnumerable<CompanyNewsPortal.Models.NewsDto>
+
+<!-- WRAPPER -->
+<div style="
+    max-width:1000px;
+    margin:40px auto;
+    padding:30px;
+    background:#f9fafb;
+    border-radius:12px;
+">
+
+    <!-- TITLE -->
+    <h1 style="
+        text-align:center;
+        margin-bottom:40px;
+        font-size:28px;
+        letter-spacing:0.5px;
+    ">
+        Company News Portal
+    </h1>
+
+    <!-- LIST -->
+    <div style="display:grid; gap:24px;">
+        @foreach (var item in Model)
+        {
+            <article onmouseover="this.style.transform='translateY(-2px)'"
+                     onmouseout="this.style.transform='translateY(0)'"
+                     style="
+                        padding:24px;
+                        background:#ffffff;
+                        border-radius:10px;
+                        box-shadow:0 4px 12px rgba(0,0,0,0.06);
+                        transition:transform 0.2s ease;
+            ">
+                <h3 style="
+                    margin-top:0;
+                    margin-bottom:12px;
+                    font-size:20px;
+                ">
+                    @item.Title
+                </h3>
+
+                <p style="
+                    margin:0 0 14px 0;
+                    color:#555;
+                    line-height:1.6;
+                ">
+                    @item.Summary
+                </p>
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                ">
+                    <small style="color:#888;">
+                        @item.PublishDate.ToString("dd MMM yyyy")
+                    </small>
+
+                    <a asp-action="Detail"
+                       asp-route-id="@item.Id"
+                       style="
+                           text-decoration:none;
+                           color:#2563eb;
+                           font-weight:500;
+                       ">
+                        Baca Selengkapnya →
+                    </a>
+                </div>
+            </article>
+        }
+    </div>
+</div>
