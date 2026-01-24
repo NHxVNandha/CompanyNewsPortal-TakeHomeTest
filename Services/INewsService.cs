@@ -6,5 +6,6 @@ namespace CompanyNewsPortal.Services
     {
         IEnumerable<NewsDto> GetAllNews();
         NewsDto? GetNewsById(int id);
+        bool UpdateNews(NewsDto newsDto);
     }
 }

@@ -15,5 +15,8 @@ namespace CompanyNewsPortal.Models
 
         [JsonPropertyName("publishDate")]
         public DateTime PublishDate { get; set; }
+
+        [JsonPropertyName("content")]
+        public string? Content { get; set; }
     }
 }

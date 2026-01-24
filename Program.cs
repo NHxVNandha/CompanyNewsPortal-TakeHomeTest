@@ -31,6 +31,17 @@ WebApplication app = builder.Build();
 // Boot Umbraco
 await app.BootUmbracoAsync();
 
+// Redirect root to /news
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path == "/")
+    {
+        context.Response.Redirect("/news");
+        return;
+    }
+    await next();
+});
+
 // ===== Gunakan CORS =====
 app.UseCors("AllowReact");
 
